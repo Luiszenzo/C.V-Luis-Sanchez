@@ -1,11 +1,1006 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Datos de experiencia en formato dinámico
+const experiencias = [
+  {
+    año: "2024",
+    puesto: "Técnico de simuladores en empresa de F1",
+    empresa: "Formula 1 Technologies",
+    descripcion: "Responsable de la implementación de mejoras técnicas en dispositivos de simulación, mantenimiento preventivo y correctivo, así como integración de sistemas de realidad virtual.",
+    logros: [
+      "Optimización de sistemas de simulación con reducción del 30% en latencia",
+      "Implementación de nuevas interfaces de realidad virtual",
+      "Mantenimiento preventivo de 15 simuladores de alta precisión"
+    ],
+    imagen: "/images/simulador-f1.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  {
+    año: "2023",
+    puesto: "Desarrollador web",
+    empresa: "SYSQRONET",
+    descripcion: "Participé en el proyecto de reingeniería del sitio web de gestión general, mejorando su funcionalidad, estructura y diseño responsivo.",
+    logros: [
+      "Rediseño completo de la interfaz de usuario",
+      "Implementación de arquitectura responsive",
+      "Optimización de rendimiento del sitio"
+    ],
+    imagen: "/images/desarrollo-web.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  {
+    año: "2022-2024",
+    puesto: "Técnico de mantenimiento",
+    empresa: "Freelance",
+    descripcion: "Experiencia en mantenimiento de hardware y software de equipos de cómputo y dispositivos inteligentes, incluyendo diagnóstico, reparación y configuración de sistemas.",
+    logros: [
+      "Servicio a más de 50 clientes",
+      "Especialización en recuperación de datos",
+      "Configuración de redes empresariales"
+    ],
+    imagen: "/images/mantenimiento.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  {
+    año: "",
+    puesto: "Consultor técnico",
+    empresa: "Proyectos diversos",
+    descripcion: "Contribuí activamente en sesiones de diseño y resolución de problemas técnicos, aportando soluciones creativas y viables.",
+    logros: [
+      "Participación en 10+ proyectos de consultoría",
+      "Desarrollo de soluciones a medida",
+      "Optimización de procesos técnicos"
+    ],
+    imagen: "/images/consultoria.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  {
+    año: "",
+    puesto: "Especialista en Realidad Virtual",
+    empresa: "Sector educativo",
+    descripcion: "Implementación de entornos de realidad virtual en contextos educativos y de simulación.",
+    logros: [
+      "Desarrollo de 3 entornos educativos inmersivos",
+      "Capacitación a personal docente",
+      "Integración con plataformas de aprendizaje existentes"
+    ],
+    imagen: "/images/realidad-virtual.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  }
+];
+
+// Datos de educación en formato dinámico
+const educacion = [
+  {
+    periodo: "2022-2024",
+    titulo: "Técnico Superior Universitario en Desarrollo de Software Multiplataforma",
+    institucion: "Universidad Tecnológica del Estado de Querétaro",
+    descripcion: "Egresado del TSU. Planeo continuar con la Ingeniería en la misma carrera.",
+    logros: [
+      "Desarrollo de aplicaciones web y móviles",
+      "Implementación de bases de datos",
+      "Diseño de interfaces de usuario"
+    ],
+    imagen: "/images/uteq-logo.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  // Puedes agregar más entradas educativas aquí siguiendo el mismo formato
+];
+
+// Habilidades con niveles de competencia
+const habilidades = [
+  { nombre: "HTML/CSS", nivel: 90 },
+  { nombre: "JavaScript", nivel: 85 },
+  { nombre: "React", nivel: 80 },
+  { nombre: "Astro", nivel: 75 },
+  { nombre: "Node.js", nivel: 70 },
+  { nombre: "TypeScript", nivel: 65 },
+  { nombre: "Git", nivel: 85 },
+  { nombre: "Responsive Design", nivel: 90 },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Luis Sanchez | CV Personal">
+	<div class="cursor-dot"></div>
+	<div class="cursor-outline"></div>
+
+	<main>
+		<section id="hero" class="section">
+			<div class="profile-header">
+				<!-- Aquí puedes agregar tu foto de perfil -->
+				<!-- <img src="/images/profile.jpg" alt="Foto de perfil" class="profile-pic" /> -->
+				<h1 class="animate-title">Luis Sanchez</h1>
+				<h2 class="subtitle animate-subtitle">Desarrollador Web</h2>
+			</div>
+			
+			<div class="bio animate-fade-in">
+				<p>
+					Soy un desarrollador web apasionado por crear experiencias digitales atractivas y funcionales.
+					Con experiencia en tecnologías frontend y backend, me especializo en construir aplicaciones
+					web modernas y responsivas.
+				</p>
+			</div>
+			
+			<nav class="section-nav animate-nav">
+				<a href="#experiencia" class="nav-button">Experiencia</a>
+				<a href="#educacion" class="nav-button">Educación</a>
+				<a href="#habilidades" class="nav-button">Habilidades</a>
+				<a href="#contacto" class="nav-button">Contacto</a>
+			</nav>
+
+			<div class="scroll-indicator">
+				<div class="mouse">
+					<div class="wheel"></div>
+				</div>
+				<div>
+					<span class="scroll-text">Desplázate</span>
+				</div>
+			</div>
+		</section>
+
+		<section id="experiencia" class="section">
+			<h2 class="section-title animate-on-scroll">Experiencia Profesional</h2>
+			
+			{experiencias.map((exp, index) => (
+				<div class="card animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
+					<div class="card-header">
+						<h3>{exp.puesto}</h3>
+						<span class="company">{exp.empresa}</span>
+						<span class="date">{exp.año}</span>
+					</div>
+					<div class="card-content">
+						<div class="content-wrapper">
+							<div class="text-content">
+								<p>{exp.descripcion}</p>
+								<ul class="achievements">
+									{exp.logros.map((logro) => (
+										<li>{logro}</li>
+									))}
+								</ul>
+							</div>
+							<div class="image-container">
+								<img src={exp.imagen} alt={`Experiencia: ${exp.puesto}`} class="card-image" loading="lazy" />
+							</div>
+						</div>
+					</div>
+				</div>
+			))}
+			
+			<a href="#hero" class="back-to-top animate-on-scroll">Volver arriba</a>
+		</section>
+
+		<section id="educacion" class="section">
+			<h2 class="section-title animate-on-scroll">Formación Académica</h2>
+			
+			{educacion.map((edu, index) => (
+				<div class="card animate-on-scroll" style={`animation-delay: ${index * 0.1}s`}>
+					<div class="card-header">
+						<h3>{edu.titulo}</h3>
+						<span class="company">{edu.institucion}</span>
+						<span class="date">{edu.periodo}</span>
+					</div>
+					<div class="card-content">
+						<div class="content-wrapper">
+							<div class="text-content">
+								<p>{edu.descripcion}</p>
+								<ul class="achievements">
+									{edu.logros.map((logro) => (
+										<li>{logro}</li>
+									))}
+								</ul>
+							</div>
+							<div class="image-container">
+								<img src={edu.imagen} alt={`Educación: ${edu.institucion}`} class="card-image" loading="lazy" />
+							</div>
+						</div>
+					</div>
+				</div>
+			))}
+			
+			<a href="#hero" class="back-to-top animate-on-scroll">Volver arriba</a>
+		</section>
+
+		<section id="habilidades" class="section">
+			<h2 class="section-title animate-on-scroll">Habilidades Destacadas</h2>
+			<div class="skills-container animate-on-scroll">
+				{habilidades.map((skill, index) => (
+					<div class="skill-bar-container" style={`animation-delay: ${index * 0.1}s`}>
+						<div class="skill-info">
+							<span class="skill-name">{skill.nombre}</span>
+							<span class="skill-percentage">{skill.nivel}%</span>
+						</div>
+						<div class="skill-bar">
+							<div class="skill-progress" style={`width: ${skill.nivel}%`}></div>
+						</div>
+					</div>
+				))}
+			</div>
+			
+			<a href="#hero" class="back-to-top animate-on-scroll">Volver arriba</a>
+		</section>
+
+		<section id="contacto" class="section">
+			<h2 class="section-title animate-on-scroll">Contacto</h2>
+			<div class="contact-info animate-on-scroll">
+				<p>¿Interesado en trabajar juntos? Contáctame a través de los siguientes medios:</p>
+				<div class="contact-methods">
+					<a href="mailto:tu@email.com" class="contact-link">
+						<span class="contact-icon">✉️</span>
+						tu@email.com
+					</a>
+					<a href="https://linkedin.com/in/tuusuario" target="_blank" class="contact-link">
+						<span class="contact-icon">💼</span>
+						LinkedIn
+					</a>
+					<a href="https://github.com/tuusuario" target="_blank" class="contact-link">
+						<span class="contact-icon">💻</span>
+						GitHub
+					</a>
+				</div>
+			</div>
+			
+			<a href="#hero" class="back-to-top animate-on-scroll">Volver arriba</a>
+		</section>
+	</main>
 </Layout>
+
+<script>
+// Cursor personalizado
+document.addEventListener('DOMContentLoaded', () => {
+	const cursorDot = document.querySelector('.cursor-dot');
+	const cursorOutline = document.querySelector('.cursor-outline');
+
+	// Verificar que los elementos del cursor existen antes de continuar
+	if (cursorDot && cursorOutline) {
+		window.addEventListener('mousemove', (e) => {
+			const posX = e.clientX;
+			const posY = e.clientY;
+
+			(cursorDot as HTMLElement).style.left = `${posX}px`;
+			(cursorDot as HTMLElement).style.top = `${posY}px`;
+
+			// Añadir un pequeño retraso al contorno para un efecto suave
+			setTimeout(() => {
+				(cursorOutline as HTMLElement).style.left = `${posX}px`;
+				(cursorOutline as HTMLElement).style.top = `${posY}px`;
+			}, 80);
+		});
+
+		// Efecto hover en elementos interactivos
+		const interactiveElements = document.querySelectorAll('a, button, .card');
+		interactiveElements.forEach(el => {
+			el.addEventListener('mouseenter', () => {
+				cursorDot.classList.add('cursor-hover');
+				cursorOutline.classList.add('cursor-hover');
+			});
+
+			el.addEventListener('mouseleave', () => {
+				cursorDot.classList.remove('cursor-hover');
+				cursorOutline.classList.remove('cursor-hover');
+			});
+		});
+	}
+
+	// Animación al hacer scroll
+	const animateOnScroll = () => {
+		const elements = document.querySelectorAll('.animate-on-scroll');
+		const windowHeight = window.innerHeight;
+
+		elements.forEach(element => {
+			const elementPosition = element.getBoundingClientRect().top;
+			const elementVisible = 150;
+
+			if (elementPosition < windowHeight - elementVisible) {
+				element.classList.add('active');
+			}
+		});
+	};
+
+	window.addEventListener('scroll', animateOnScroll);
+	animateOnScroll(); // Ejecutar una vez al cargar la página
+
+	// Animación de transición entre secciones
+	const navLinks = document.querySelectorAll('.nav-button, .back-to-top');
+	navLinks.forEach(link => {
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			
+			// Obtener el href y asegurarnos de que funcione con querySelector
+			const href = (e.currentTarget as HTMLElement).getAttribute('href');
+			// Si href es null o undefined, no hacer nada
+			if (!href) return;
+			
+			// Intentar encontrar el elemento objetivo
+			const targetSection = document.querySelector(href);
+			
+			if (targetSection) {
+				// Añadir clase para la animación de salida
+				document.body.classList.add('page-transitioning-out');
+				
+				// Esperar a que termine la animación de salida
+				setTimeout(() => {
+					// Desplazarse a la sección objetivo
+					targetSection.scrollIntoView({ behavior: 'smooth' });
+					
+					// Cambiar a animación de entrada
+					document.body.classList.remove('page-transitioning-out');
+					document.body.classList.add('page-transitioning-in');
+					
+					// Eliminar la clase de animación después de completarse
+					setTimeout(() => {
+						document.body.classList.remove('page-transitioning-in');
+					}, 500);
+				}, 300);
+			}
+		});
+	});
+});
+</script>
+
+<style>
+	:root {
+		--primary-gradient: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		--card-bg: var(--color-card-bg);
+		--text-primary: var(--color-text);
+		--text-secondary: var(--color-text-secondary);
+		--text-tertiary: var(--color-text-secondary);
+		--border-color: var(--color-border);
+		--shadow-sm: 0 4px 6px var(--color-shadow);
+		--shadow-md: 0 10px 15px var(--color-shadow-hover);
+		--radius: 12px;
+		--transition: all 0.3s ease;
+		--accent-color: #3245ff;
+		--accent-color-hover: #2a38d5;
+	}
+
+	/* Eliminar todo el CSS del cursor personalizado */
+	/* .cursor-dot, .cursor-outline { ... } */
+
+	/* Añadir estilos para la nueva clase element-hover */
+	.element-hover {
+		transform: translateY(-3px) scale(1.02) !important;
+		box-shadow: 0 10px 20px rgba(50, 69, 255, 0.2) !important;
+		transition: all 0.3s ease !important;
+	}
+
+	/* Mejorar las animaciones existentes */
+	.animate-title {
+		opacity: 0;
+		transform: translateY(-20px);
+		animation: fadeInDown 1s forwards;
+	}
+
+	.animate-subtitle {
+		opacity: 0;
+		transform: translateY(-15px);
+		animation: fadeInDown 1s 0.3s forwards;
+	}
+
+	.animate-fade-in {
+		opacity: 0;
+		animation: fadeIn 1.5s 0.6s forwards;
+	}
+
+	.animate-nav {
+		opacity: 0;
+		transform: translateY(20px);
+		animation: fadeInUp 1s 0.9s forwards;
+	}
+
+	/* Animaciones al hacer scroll */
+	.animate-on-scroll {
+		opacity: 0;
+		transform: translateY(30px);
+		transition: opacity 0.8s ease, transform 0.8s ease;
+	}
+
+	.animate-on-scroll.active {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	/* Keyframes para animaciones */
+	@keyframes fadeInDown {
+		from {
+			opacity: 0;
+			transform: translateY(-20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes pulse {
+		0% {
+			transform: scale(1);
+		}
+		50% {
+			transform: scale(1.05);
+		}
+		100% {
+			transform: scale(1);
+		}
+	}
+
+	/* Indicador de desplazamiento */
+	.scroll-indicator {
+		position: absolute;
+		bottom: 30px;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		opacity: 0;
+		animation: fadeIn 1s 1.2s forwards;
+	}
+
+	.mouse {
+		width: 30px;
+		height: 50px;
+		border: 2px solid var(--text-secondary);
+		border-radius: 20px;
+		position: relative;
+		margin-bottom: 10px;
+	}
+
+	.wheel {
+		position: absolute;
+		left: 50%;
+		top: 10px;
+		transform: translateX(-50%);
+		width: 6px;
+		height: 6px;
+		background: var(--accent-color);
+		border-radius: 50%;
+		animation: scrollWheel 1.5s infinite;
+	}
+
+	@keyframes scrollWheel {
+		0% {
+			top: 10px;
+			opacity: 1;
+		}
+		100% {
+			top: 30px;
+			opacity: 0;
+		}
+	}
+
+	.scroll-text {
+		color: var(--text-secondary);
+		font-size: 0.8rem;
+	}
+
+	main {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 2rem;
+	}
+	
+	.section {
+		margin-bottom: 4rem;
+		scroll-margin-top: 2rem;
+	}
+	
+	#hero {
+		text-align: center;
+		padding: 2rem 0 3rem;
+		position: relative;
+		height: 100vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+	
+	.profile-header {
+		margin-bottom: 2rem;
+	}
+	
+	.profile-pic {
+		width: 150px;
+		height: 150px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 3px solid var(--card-bg);
+		box-shadow: var(--shadow-sm);
+		margin-bottom: 1rem;
+		transition: transform 0.5s ease, box-shadow 0.5s ease;
+	}
+
+	.profile-pic:hover {
+		transform: scale(1.05);
+		box-shadow: var(--shadow-md);
+	}
+	
+	h1 {
+		font-size: 3rem;
+		margin: 0.25em 0;
+		background: var(--primary-gradient);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		text-shadow: 0 2px 10px rgba(188, 82, 238, 0.2);
+	}
+	
+	.subtitle {
+		font-size: 1.5rem;
+		color: var(--text-secondary);
+		margin-top: 0.5rem;
+	}
+	
+	.bio {
+		max-width: 600px;
+		margin: 0 auto 2rem;
+	}
+	
+	.bio p {
+		line-height: 1.6;
+		color: var(--text-secondary);
+	}
+	
+	.section-nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+	
+	.nav-button {
+		display: inline-block;
+		padding: 0.75rem 1.5rem;
+		background: var(--primary-gradient);
+		color: white;
+		text-decoration: none;
+		border-radius: var(--radius);
+		font-weight: 500;
+		transition: var(--transition);
+		position: relative;
+		overflow: hidden;
+		z-index: 1;
+	}
+
+	.nav-button::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -100%;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+		transition: left 0.7s;
+		z-index: -1;
+	}
+	
+	.nav-button:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 7px 14px rgba(50, 69, 255, 0.3);
+	}
+
+	.nav-button:hover::before {
+		left: 100%;
+	}
+	
+	.section-title {
+		font-size: 2.2rem;
+		margin-bottom: 2rem;
+		text-align: center;
+		background: var(--primary-gradient);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		position: relative;
+		display: inline-block;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	.section-title::after {
+		content: '';
+		position: absolute;
+		bottom: -10px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 50px;
+		height: 3px;
+		background: var(--primary-gradient);
+		border-radius: 3px;
+	}
+	
+	.card {
+		background: var(--card-bg);
+		border-radius: var(--radius);
+		padding: 1.5rem;
+		margin-bottom: 2rem;
+		box-shadow: var(--shadow-sm);
+		border: 1px solid var(--border-color);
+		transition: var(--transition);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.card::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 4px;
+		height: 100%;
+		background: var(--primary-gradient);
+		transform: scaleY(0);
+		transform-origin: bottom;
+		transition: transform 0.4s ease;
+	}
+	
+	.card:hover {
+		transform: translateY(-5px) scale(1.01);
+		box-shadow: var(--shadow-md);
+	}
+
+	.card:hover::before {
+		transform: scaleY(1);
+	}
+	
+	.card-header {
+		margin-bottom: 1rem;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 1rem;
+		padding-left: 0.5rem;
+		transition: padding-left 0.3s ease;
+	}
+
+	.card:hover .card-header {
+		padding-left: 1rem;
+	}
+	
+	h3 {
+		font-size: 1.5rem;
+		margin: 0 0 0.5rem 0;
+		color: var(--text-primary);
+	}
+	
+	.company {
+		font-weight: 500;
+		color: var(--text-secondary);
+		display: block;
+		margin-bottom: 0.25rem;
+	}
+	
+	.date {
+		color: var(--text-tertiary);
+		font-size: 0.9rem;
+	}
+	
+	.content-wrapper {
+		display: flex;
+		gap: 1.5rem;
+		align-items: flex-start;
+	}
+	
+	.text-content {
+		flex: 1;
+	}
+	
+	.image-container {
+		width: 200px;
+		flex-shrink: 0;
+		overflow: hidden;
+		border-radius: 8px;
+		box-shadow: var(--shadow-sm);
+		transition: transform 0.5s ease, box-shadow 0.5s ease;
+	}
+
+	.card:hover .image-container {
+		transform: scale(1.03);
+		box-shadow: var(--shadow-md);
+	}
+	
+	.card-image {
+		width: 100%;
+		height: auto;
+		border-radius: 8px;
+		object-fit: cover;
+		aspect-ratio: 4/3;
+		transition: transform 0.5s ease;
+	}
+
+	.card:hover .card-image {
+		transform: scale(1.1);
+	}
+	
+	.card-content p {
+		margin-bottom: 1rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+	}
+	
+	.achievements {
+		padding-left: 1.5rem;
+	}
+	
+	.achievements li {
+		margin-bottom: 0.5rem;
+		color: var(--text-secondary);
+		position: relative;
+	}
+
+	.achievements li::before {
+		content: '•';
+		color: var(--accent-color);
+		font-weight: bold;
+		display: inline-block;
+		width: 1em;
+		margin-left: -1em;
+		transition: transform 0.3s ease;
+	}
+
+	.card:hover .achievements li::before {
+		transform: scale(1.2);
+	}
+
+	/* Barras de habilidades */
+	.skills-container {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	.skill-bar-container {
+		width: 100%;
+	}
+
+	.skill-info {
+		display: flex;
+		justify-content: space-between;
+		margin-bottom: 0.5rem;
+	}
+
+	.skill-name {
+		font-weight: 500;
+		color: var(--text-primary);
+	}
+
+	.skill-percentage {
+		color: var(--accent-color);
+		font-weight: 500;
+	}
+
+	.skill-bar {
+		height: 10px;
+		background: var(--border-color);
+		border-radius: 5px;
+		overflow: hidden;
+	}
+
+	.skill-progress {
+		height: 100%;
+		background: var(--primary-gradient);
+		border-radius: 5px;
+		width: 0;
+		transition: width 1.5s ease-in-out;
+	}
+
+	.animate-on-scroll.active .skill-progress {
+		width: var(--width);
+	}
+	
+	.contact-info {
+		text-align: center;
+		max-width: 600px;
+		margin: 0 auto;
+	}
+	
+	.contact-methods {
+		display: flex;
+		justify-content: center;
+		gap: 1.5rem;
+		margin-top: 1.5rem;
+		flex-wrap: wrap;
+	}
+	
+	.contact-link {
+		padding: 0.75rem 1.5rem;
+		background: var(--primary-gradient);
+		color: white;
+		text-decoration: none;
+		border-radius: var(--radius);
+		font-weight: 500;
+		transition: var(--transition);
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		position: relative;
+		overflow: hidden;
+		z-index: 1;
+	}
+
+	.contact-link::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+		transform: translateX(-100%);
+		transition: transform 0.6s ease;
+		z-index: -1;
+	}
+	
+	.contact-link:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 7px 14px rgba(50, 69, 255, 0.3);
+	}
+
+	.contact-link:hover::before {
+		transform: translateX(100%);
+	}
+
+	.contact-icon {
+		font-size: 1.2rem;
+	}
+	
+	.back-to-top {
+		display: block;
+		text-align: center;
+		margin-top: 2rem;
+		color: var(--text-secondary);
+		text-decoration: none;
+		transition: var(--transition);
+		position: relative;
+		padding: 0.5rem;
+	}
+
+	.back-to-top::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 0;
+		height: 1px;
+		background: var(--accent-color);
+		transition: width 0.3s ease;
+	}
+	
+	.back-to-top:hover {
+		color: var(--accent-color);
+	}
+
+	.back-to-top:hover::after {
+		width: 100px;
+	}
+	
+	@media (max-width: 768px) {
+		main {
+			padding: 1.5rem;
+		}
+		
+		h1 {
+			font-size: 2rem;
+		}
+		
+		.section-title {
+			font-size: 1.75rem;
+		}
+		
+		.card {
+			padding: 1rem;
+		}
+		
+		.content-wrapper {
+			flex-direction: column;
+		}
+		
+		.image-container {
+			width: 100%;
+			margin-top: 1rem;
+		}
+		
+		.contact-methods {
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.cursor-dot,
+		.cursor-outline {
+			display: none;
+		}
+	}
+
+	/* Añadir un efecto suave al desplazamiento */
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* Estilo para el scrollbar */
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: var(--border-color);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: linear-gradient(to bottom, #3245ff, #bc52ee);
+		border-radius: 5px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: linear-gradient(to bottom, #2a38d5, #a546d1);
+	}
+
+	/* Animaciones de transición entre secciones */
+	.page-transitioning-out {
+		animation: slideOut 0.3s ease forwards;
+	}
+	
+	.page-transitioning-in {
+		animation: slideIn 0.5s ease forwards;
+	}
+	
+	@keyframes slideOut {
+		from {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		to {
+			opacity: 0;
+			transform: translateY(-20px);
+		}
+	}
+	
+	@keyframes slideIn {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	
+	/* Mejorar la animación de los botones de navegación */
+	.nav-button, .back-to-top {
+		position: relative;
+		overflow: hidden;
+	}
+	
+	.nav-button::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 0;
+		height: 2px;
+		background: white;
+		transition: width 0.3s ease;
+	}
+	
+	.nav-button:hover::after {
+		width: 80%;
+	}
+</style>
+

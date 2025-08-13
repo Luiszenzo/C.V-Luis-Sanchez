@@ -1,16 +1,329 @@
-<!doctype html>
-<html lang="en">
+---
+export interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
 	</head>
 	<body>
+		<header>
+			<nav>
+				<div class="logo">
+					<a href="/">Luis Sanchez</a>
+				</div>
+				<ul class="nav-links">
+					<li><a href="/">Inicio</a></li>
+					<li><a href="/experiencia">Experiencia</a></li>
+					<li><a href="/educacion">Educación</a></li>
+					<li><a href="/proyectos">Proyectos</a></li>
+					<li><a href="/contacto">Contacto</a></li>
+				</ul>
+				<div class="theme-toggle">
+					<button id="theme-toggle-btn" aria-label="Cambiar tema">
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sun-icon">
+							<circle cx="12" cy="12" r="5"></circle>
+							<line x1="12" y1="1" x2="12" y2="3"></line>
+							<line x1="12" y1="21" x2="12" y2="23"></line>
+							<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+							<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+							<line x1="1" y1="12" x2="3" y2="12"></line>
+							<line x1="21" y1="12" x2="23" y2="12"></line>
+							<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+							<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+						</svg>
+						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="moon-icon">
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+						</svg>
+					</button>
+				</div>
+				<button class="menu-toggle" aria-label="Menú">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</nav>
+		</header>
+		
 		<slot />
+		
+		<footer>
+			<p>&copy; {new Date().getFullYear()} Luis Zambrano. Todos los derechos reservados.</p>
+			<div class="social-links">
+				<a href="https://github.com/tuusuario" target="_blank" rel="noopener noreferrer">GitHub</a>
+				<a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				<a href="https://twitter.com/tuusuario" target="_blank" rel="noopener noreferrer">Twitter</a>
+			</div>
+		</footer>
 	</body>
 </html>
+
+<style is:global>
+	:root {
+		--accent: 124, 58, 237;
+		--accent-gradient: linear-gradient(45deg, rgb(var(--accent)), #da62c4 30%, white 60%);
+		
+		/* Variables para el modo claro (default) */
+		--color-bg: #f6f6f6;
+		--color-text: #111827;
+		--color-text-secondary: #4b5563;
+		--color-border: #e5e7eb;
+		--color-card-bg: #ffffff;
+		--color-header-bg: #ffffff;
+		--color-footer-bg: #f9fafb;
+		--color-shadow: rgba(0, 0, 0, 0.05);
+		--color-shadow-hover: rgba(0, 0, 0, 0.1);
+		--color-primary: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+	}
+	
+	/* Variables para el modo oscuro */
+	[data-theme="dark"] {
+		--color-bg: #121212;
+		--color-text: #e5e7eb;
+		--color-text-secondary: #9ca3af;
+		--color-border: #374151;
+		--color-card-bg: #1f2937;
+		--color-header-bg: #1f2937;
+		--color-footer-bg: #111827;
+		--color-shadow: rgba(0, 0, 0, 0.3);
+		--color-shadow-hover: rgba(0, 0, 0, 0.4);
+		/* El gradiente se mantiene igual para mantener la identidad visual */
+	}
+	
+	/* Transición suave al cambiar de tema */
+	html, body, * {
+		transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+	}
+	
+	html {
+		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+		background-color: var(--color-bg);
+	}
+	
+	body {
+		margin: 0;
+		padding: 0;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		color: var(--color-text);
+	}
+	
+	code {
+		font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
+			Bitstream Vera Sans Mono, Courier New, monospace;
+	}
+	
+	header {
+		background-color: var(--color-header-bg);
+		box-shadow: 0 2px 4px var(--color-shadow);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+	}
+	
+	nav {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 1rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	
+	.logo a {
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--color-text);
+		text-decoration: none;
+		background: var(--color-primary);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+	
+	.nav-links {
+		display: flex;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		gap: 1.5rem;
+	}
+	
+	.nav-links a {
+		color: var(--color-text-secondary);
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.2s;
+	}
+	
+	.nav-links a:hover {
+		color: #3245ff;
+	}
+	
+	/* Estilos para el botón de cambio de tema */
+	.theme-toggle {
+		display: flex;
+		align-items: center;
+		margin-right: 1rem;
+	}
+	
+	#theme-toggle-btn {
+		background: none;
+		border: none;
+		cursor: pointer;
+		color: var(--color-text-secondary);
+		padding: 0.5rem;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: background-color 0.2s, color 0.2s;
+	}
+	
+	#theme-toggle-btn:hover {
+		background-color: rgba(0, 0, 0, 0.05);
+		color: var(--color-text);
+	}
+	
+	[data-theme="dark"] #theme-toggle-btn:hover {
+		background-color: rgba(255, 255, 255, 0.1);
+	}
+	
+	.sun-icon {
+		display: none;
+	}
+	
+	.moon-icon {
+		display: block;
+	}
+	
+	[data-theme="dark"] .sun-icon {
+		display: block;
+	}
+	
+	[data-theme="dark"] .moon-icon {
+		display: none;
+	}
+	
+	.menu-toggle {
+		display: none;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0.5rem;
+	}
+	
+	.menu-toggle span {
+		display: block;
+		width: 25px;
+		height: 3px;
+		background-color: var(--color-text);
+		margin: 5px 0;
+		border-radius: 3px;
+		transition: all 0.3s;
+	}
+	
+	footer {
+		margin-top: auto;
+		background-color: var(--color-footer-bg);
+		padding: 2rem;
+		text-align: center;
+		border-top: 1px solid var(--color-border);
+		color: var(--color-text-secondary);
+	}
+	
+	.social-links {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	
+	.social-links a {
+		color: var(--color-text-secondary);
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+	
+	.social-links a:hover {
+		color: #3245ff;
+	}
+	
+	@media (max-width: 768px) {
+		.nav-links {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			background-color: var(--color-card-bg);
+			padding: 1rem;
+			box-shadow: 0 4px 6px var(--color-shadow);
+		}
+		
+		.nav-links.active {
+			display: flex;
+		}
+		
+		.menu-toggle {
+			display: block;
+		}
+	}
+</style>
+
+<script>
+	// Script para el menú móvil y el cambio de tema
+	document.addEventListener('DOMContentLoaded', () => {
+		// Menú móvil
+		const menuToggle = document.querySelector('.menu-toggle');
+		const navLinks = document.querySelector('.nav-links');
+		
+		menuToggle?.addEventListener('click', () => {
+			navLinks?.classList.toggle('active');
+		});
+		
+		// Cambio de tema
+		const themeToggleBtn = document.getElementById('theme-toggle-btn');
+		
+		// Función para establecer el tema
+		const setTheme = (theme: 'light' | 'dark') => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem('theme', theme);
+		};
+		
+		// Verificar preferencia guardada
+		const savedTheme = localStorage.getItem('theme');
+		const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+		
+		// Aplicar tema guardado o preferencia del sistema
+		if (savedTheme) {
+			setTheme(savedTheme as 'light' | 'dark');
+		} else if (prefersDarkScheme.matches) {
+			setTheme('dark');
+		}
+		
+		// Cambiar tema al hacer clic en el botón
+		themeToggleBtn?.addEventListener('click', () => {
+			const currentTheme = document.documentElement.getAttribute('data-theme');
+			if (currentTheme === 'dark') {
+				setTheme('light');
+			} else {
+				setTheme('dark');
+			}
+		});
+	});
+</script>
 
 <style>
 	html,

@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Datos de educación en formato dinámico
+const educacion = [
+  {
+    periodo: "2022-2024",
+    titulo: "Técnico Superior Universitario en Desarrollo de Software Multiplataforma",
+    institucion: "Universidad Tecnológica del Estado de Querétaro",
+    descripcion: "Egresado del TSU. Planeo continuar con la Ingeniería en la misma carrera.",
+    logros: [
+      "Desarrollo de aplicaciones web y móviles",
+      "Implementación de bases de datos",
+      "Diseño de interfaces de usuario"
+    ],
+    imagen: "/images/uteq-logo.jpg" // Ruta a la imagen (deberás añadir esta imagen)
+  },
+  // Puedes agregar más entradas educativas aquí siguiendo el mismo formato
+];
+---
+
+<Layout title="Educación | Mi CV Personal">
+	<main>
+		<h1>Formación Académica</h1>
+		
+		{educacion.map((edu) => (
+			<div class="education-item">
+				<div class="education-header">
+					<h2>{edu.titulo}</h2>
+					<span class="institution">{edu.institucion}</span>
+					<span class="period">{edu.periodo}</span>
+				</div>
+				<div class="education-content">
+					<div class="content-wrapper">
+						<div class="text-content">
+							<p>{edu.descripcion}</p>
+							<ul class="achievements">
+								{edu.logros.map((logro) => (
+									<li>{logro}</li>
+								))}
+							</ul>
+						</div>
+						<div class="image-container">
+							<img src={edu.imagen} alt={`Educación: ${edu.institucion}`} class="education-image" />
+						</div>
+					</div>
+				</div>
+			</div>
+		))}
+		
+		<a href="/" class="back-button">Volver al Inicio</a>
+	</main>
+</Layout>
+
+<style>
+	main {
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 2rem;
+	}
+	
+	h1 {
+		font-size: 2.5rem;
+		margin-bottom: 2rem;
+		color: #111827;
+		text-align: center;
+		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+	
+	.education-item {
+		background: white;
+		border-radius: 12px;
+		padding: 1.5rem;
+		margin-bottom: 2rem;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+		border: 1px solid #f3f4f6;
+		transition: transform 0.3s ease, box-shadow 0.3s ease;
+	}
+	
+	.education-item:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+	}
+	
+	.education-header {
+		margin-bottom: 1rem;
+		border-bottom: 1px solid #f3f4f6;
+		padding-bottom: 1rem;
+	}
+	
+	h2 {
+		font-size: 1.5rem;
+		margin: 0 0 0.5rem 0;
+		color: #111827;
+	}
+	
+	.institution {
+		font-weight: 500;
+		color: #4b5563;
+		display: block;
+		margin-bottom: 0.25rem;
+	}
+	
+	.period {
+		color: #6b7280;
+		font-size: 0.9rem;
+	}
+	
+	.content-wrapper {
+		display: flex;
+		gap: 1.5rem;
+		align-items: flex-start;
+	}
+	
+	.text-content {
+		flex: 1;
+	}
+	
+	.image-container {
+		width: 200px;
+		flex-shrink: 0;
+	}
+	
+	.education-image {
+		width: 100%;
+		height: auto;
+		border-radius: 8px;
+		object-fit: cover;
+		aspect-ratio: 4/3;
+	}
+	
+	.education-content p {
+		margin-bottom: 1rem;
+		line-height: 1.6;
+		color: #4b5563;
+	}
+	
+	.achievements {
+		padding-left: 1.5rem;
+	}
+	
+	.achievements li {
+		margin-bottom: 0.5rem;
+		color: #4b5563;
+	}
+	
+	.back-button {
+		display: inline-block;
+		margin-top: 1rem;
+		padding: 0.75rem 1.5rem;
+		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		color: white;
+		text-decoration: none;
+		border-radius: 8px;
+		font-weight: 500;
+		transition: all 0.2s;
+	}
+	
+	.back-button:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+	}
+	
+	@media (max-width: 768px) {
+		main {
+			padding: 1.5rem;
+		}
+		
+		h1 {
+			font-size: 2rem;
+		}
+		
+		.education-item {
+			padding: 1rem;
+		}
+		
+		.content-wrapper {
+			flex-direction: column;
+		}
+		
+		.image-container {
+			width: 100%;
+			margin-top: 1rem;
+		}
+	}
+</style>
